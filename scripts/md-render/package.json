@@ -1,0 +1,9 @@
+{
+  "name": "md-render-release",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone release bundle for WeChat Markdown Renderer",
+  "bin": {
+    "md-render": "./md-render.single.cjs"
+  }
+}
