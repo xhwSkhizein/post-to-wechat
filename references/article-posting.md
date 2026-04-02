@@ -9,6 +9,7 @@ npx -y bun ./scripts/wechat-article.ts --markdown ./article.md
 npx -y bun ./scripts/wechat-article.ts --markdown ./article.md --title "覆盖标题"
 npx -y bun ./scripts/wechat-article.ts --markdown ./article.md --author "覆盖作者" --summary "覆盖摘要"
 npx -y bun ./scripts/wechat-article.ts --markdown ./article.md --profile /absolute/path/to/profile
+npx -y bun ./scripts/wechat-article.ts --markdown ./article.md --css ./scripts/md-render/themes/Bauhaus.css
 ```
 
 ## Supported Parameters
@@ -19,6 +20,7 @@ npx -y bun ./scripts/wechat-article.ts --markdown ./article.md --profile /absolu
 | `--title <text>` | Optional title override |
 | `--author <text>` | Optional author override |
 | `--summary <text>` | Optional summary override |
+| `--css <path>` | Optional CSS theme file (default: Knowledge-Base-lesspadding.css) |
 | `--profile <dir>` | Optional Chrome profile override |
 | `--cdp-port <port>` | Optional existing Chrome debug port |
 
@@ -27,7 +29,7 @@ npx -y bun ./scripts/wechat-article.ts --markdown ./article.md --profile /absolu
 The renderer is bundled inside this skill:
 
 ```bash
-node ./scripts/md-render/md-render.single.cjs ./article.md --output ./article.wechat.html
+node ./scripts/md-render/md-render.single.cjs ./article.md --output ./article.wechat.html --css ./scripts/md-render/themes/Knowledge-Base-lesspadding.css
 ```
 
 `render-markdown.ts` strips YAML frontmatter before invoking the package. The rendering package then generates the preview HTML page used by the publishing pipeline, which will:
@@ -49,4 +51,4 @@ node ./scripts/md-render/md-render.single.cjs ./article.md --output ./article.we
 7. fill summary if available
 8. save the draft
 
-For renderer-specific options and theme assets, see `scripts/md-render/README.md`. This skill intentionally uses the package defaults and does not expose theme or color switches.
+For renderer-specific options and theme assets, see `scripts/md-render/README.md`. Use `--css` to specify a custom theme.

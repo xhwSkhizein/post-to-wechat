@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 export type RenderMarkdownOptions = {
   outputPath?: string;
   rendererPath?: string;
+  cssPath?: string;
 };
 
 function scriptDir(): string {
@@ -18,6 +19,15 @@ export function defaultRendererPath(): string {
     scriptDir(),
     "md-render",
     "md-render.single.cjs",
+  );
+}
+
+export function defaultCssPath(): string {
+  return path.join(
+    scriptDir(),
+    "md-render",
+    "themes",
+    "Knowledge-Base-lesspadding.css",
   );
 }
 
@@ -71,6 +81,7 @@ export function renderMarkdownToHtml(markdownPath: string, options: RenderMarkdo
     throw new Error(`Markdown file not found: ${absoluteMarkdownPath}`);
   }
 
+  const cssPath = options.cssPath ? path.resolve(options.cssPath) : defaultCssPath();
   const rendererPath = path.resolve(options.rendererPath ?? defaultRendererPath());
   const outputPath = path.resolve(options.outputPath ?? defaultOutputPath(absoluteMarkdownPath));
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
@@ -79,7 +90,7 @@ export function renderMarkdownToHtml(markdownPath: string, options: RenderMarkdo
 
   const result = spawnSync(
     process.execPath,
-    [rendererPath, inputPath, "--output", outputPath],
+    [rendererPath, inputPath, "--output", outputPath, "--css", cssPath],
     {
       cwd: path.dirname(absoluteMarkdownPath),
       encoding: "utf8",

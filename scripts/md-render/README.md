@@ -1,5 +1,7 @@
 # WeChat Markdown Renderer
 
+> 此项目基于 [https://github.com/tenngoxars/WeMD](https://github.com/tenngoxars/WeMD) 构建，感谢 [https://wemd.app/ © WeMD Team](https://wemd.app/)
+
 一个可独立运行的微信公众号 Markdown 渲染工具。
 
 它的目标不是“把 Markdown 转成普通 HTML”，而是尽量复刻 WeMD 网页里“复制到微信公众号”那条链路，直接生成可以粘贴进公众号编辑器的最终富文本 HTML。
@@ -66,7 +68,7 @@ WeMD 网页点击“复制到微信公众号”时，复制到剪贴板里的核
 ## 目录结构
 
 ```text
-standalone/wechat-md-renderer/
+md-render/
 ├── src/
 │   ├── cli.ts
 │   ├── render/
@@ -89,13 +91,13 @@ standalone/wechat-md-renderer/
   - 默认主题
 - `dist/cli.js`
   - 普通构建产物
-- `release/wechat-md-render.single.cjs`
+- `release/md-render.single.cjs`
   - 单文件发布版
 
 ## 安装
 
 ```bash
-cd /Users/hongv/workspace/WeMD/standalone/wechat-md-renderer
+cd /Users/hongv/workspace/post-wechat/md-render
 npm install
 ```
 
@@ -173,13 +175,13 @@ npm run build:single
 产物位置：
 
 ```text
-release/wechat-md-render.single.cjs
+release/md-render.single.cjs
 ```
 
 运行方式：
 
 ```bash
-node release/wechat-md-render.single.cjs ./article.md
+node release/md-render.single.cjs ./article.md
 ```
 
 它的特点：
@@ -199,7 +201,7 @@ node release/wechat-md-render.single.cjs ./article.md
 一个完整例子：
 
 ```bash
-node release/wechat-md-render.single.cjs ./article.md \
+node release/md-render.single.cjs ./article.md \
   --css ./themes/default.css \
   --output ./out/article.wechat.html \
   --fragment-output ./out/article.fragment.html \
@@ -209,7 +211,7 @@ node release/wechat-md-render.single.cjs ./article.md \
 ## 命令行参数
 
 ```text
-wechat-md-render <input.md> [options]
+md-render <input.md> [options]
 ```
 
 参数说明：
@@ -342,7 +344,7 @@ npm run build:single
 单文件测试不是只检查“能否打包”，而是会真的运行：
 
 - `npm run build:single`
-- `node release/wechat-md-render.single.cjs ...`
+- `node release/md-render.single.cjs ...`
 
 这样可以防止出现“构建成功，但运行时仍然回头找外部依赖文件”的问题。
 
@@ -407,10 +409,10 @@ node dist/cli.js ./article.md --fragment-output ./article.fragment.html
 
 ```bash
 npm run build:single
-node release/wechat-md-render.single.cjs ./article.md
+node release/md-render.single.cjs ./article.md
 ```
 
-把 `release/wechat-md-render.single.cjs` 发出去即可。
+把 `release/md-render.single.cjs` 发出去即可。
 
 ## 当前结论
 

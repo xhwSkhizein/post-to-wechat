@@ -28,8 +28,6 @@ const UNSUPPORTED_OPTION_NAMES = new Set([
   "content",
   "image",
   "submit",
-  "theme",
-  "color",
   "cite",
   "no-cite",
   "account",
@@ -42,6 +40,7 @@ export interface CliArgs {
   summary?: string;
   profileDir?: string;
   cdpPort?: number;
+  cssPath?: string;
 }
 
 export function parseCliArgs(args: string[]): CliArgs {
@@ -51,6 +50,8 @@ export function parseCliArgs(args: string[]): CliArgs {
   let summary: string | undefined;
   let profileDir: string | undefined;
   let cdpPort: number | undefined;
+
+  let cssPath: string | undefined;
 
   for (let index = 0; index < args.length; index += 1) {
     const arg = args[index] ?? "";
@@ -82,6 +83,10 @@ export function parseCliArgs(args: string[]): CliArgs {
       cdpPort = Number.parseInt(args[++index] ?? "", 10);
       continue;
     }
+    if (arg === "--css" && args[index + 1]) {
+      cssPath = args[++index];
+      continue;
+    }
     if (arg === "--help" || arg === "-h") {
       printUsage(0);
     }
@@ -94,7 +99,7 @@ export function parseCliArgs(args: string[]): CliArgs {
     throw new Error("Missing required option: --markdown <path>");
   }
 
-  return { markdownPath, title, author, summary, profileDir, cdpPort };
+  return { markdownPath, title, author, summary, profileDir, cdpPort, cssPath };
 }
 
 export function mergeArticleMeta(
@@ -357,6 +362,7 @@ Options:
   --title <text>     Override extracted title
   --author <text>    Override extracted author
   --summary <text>   Override extracted summary
+  --css <path>       Custom CSS theme file
   --profile <dir>    Chrome profile directory
   --cdp-port <port>  Existing Chrome debug port
   --help             Show this help
@@ -761,7 +767,7 @@ async function postArticle(options: CliArgs): Promise<void> {
     throw new Error(`Markdown file not found: ${markdownPath}`);
   }
 
-  const htmlPath = renderMarkdownToHtml(markdownPath);
+  const htmlPath = renderMarkdownToHtml(markdownPath, { cssPath: options.cssPath });
   const extractedMeta = prepareHtmlForWechat(htmlPath, markdownPath);
   const article = mergeArticleMeta(extractedMeta, options);
   console.log(`[wechat] Rendered HTML: ${htmlPath}`);

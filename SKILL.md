@@ -36,13 +36,14 @@ Resolve this skill directory as `{baseDir}`.
 | `scripts/cdp.ts` | Local Chrome CDP helpers |
 | `scripts/md-render/md-render.single.cjs` | Bundled standalone Markdown renderer |
 | `scripts/md-render/README.md` | Renderer package usage and options |
+| `scripts/md-render/themes/*.css` | Built-in CSS themes (default: Knowledge-Base-lesspadding.css) |
 
 ## Renderer Contract
 
 This skill invokes the bundled renderer package in fixed mode:
 
 ```bash
-node ./scripts/md-render/md-render.single.cjs <input.md> --output <output.html>
+node ./scripts/md-render/md-render.single.cjs <input.md> --output <output.html> --css <theme.css>
 ```
 
 The wrapper strips YAML frontmatter before invoking the renderer, because the package otherwise treats frontmatter as body text.
@@ -65,9 +66,11 @@ npx -y bun {baseDir}/scripts/wechat-article.ts --markdown article.md
 npx -y bun {baseDir}/scripts/wechat-article.ts --markdown article.md --title "Override title"
 npx -y bun {baseDir}/scripts/wechat-article.ts --markdown article.md --author "Override author" --summary "Override summary"
 npx -y bun {baseDir}/scripts/wechat-article.ts --markdown article.md --profile /path/to/chrome-profile
+npx -y bun {baseDir}/scripts/wechat-article.ts --markdown article.md --css /path/to/custom.css
 ```
 
 ## Notes
 
 - This skill keeps one personal Chrome profile by default.
-- The renderer package owns the article styling. This skill does not expose theme or color configuration.
+- The renderer package owns the article styling. Default theme: Knowledge-Base-lesspadding.css
+- Use `--css <path>` to specify a custom theme.
